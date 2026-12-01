@@ -628,7 +628,7 @@ Claude Code 官方提供三种 macOS 安装方式：原生安装脚本 curl -fsS
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-用 Homebrew 安装。claude-code 跟随稳定通道，通常比最新版晚一周左右；想第一时间拿到新版本可以装 claude-code@latest。Homebrew 安装不会自动更新，需要手动 brew upgrade claude-code：
+用 Homebrew 安装。claude-code 跟随稳定通道，通常比最新版晚一周左右；想第一时间拿到新版本可以装 claude-code@latest。Homebrew 安装默认不会自动更新，需要手动运行 brew upgrade --cask claude-code（装的是 @latest 就把名字换成 claude-code@latest）：
 
 ```
 brew install --cask claude-code
@@ -699,7 +699,7 @@ The native installer is the recommended method and updates itself in the backgro
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-Homebrew has two casks: claude-code follows the stable channel, usually about a week behind, and claude-code@latest gets each release as it ships. Homebrew installs do not update themselves; run brew upgrade claude-code. For the full Homebrew routine, see Install Claude Code with Homebrew.
+Homebrew has two casks: claude-code follows the stable channel, usually about a week behind, and claude-code@latest gets each release as it ships. Homebrew installs do not update themselves by default; run brew upgrade --cask claude-code, or claude-code@latest if that is the cask you installed. For the full Homebrew routine, see Install Claude Code with Homebrew.
 
 ```
 brew install --cask claude-code
@@ -827,7 +827,7 @@ brew uninstall --cask claude-code@latest   # Homebrew, latest cask
 npm uninstall -g @anthropic-ai/claude-code  # npm
 ```
 
-The official docs recommend the native installer (curl -fsSL https://claude.ai/install.sh | bash) when you have no reason to prefer Homebrew, because it updates in the background.
+To remove a native install, follow the official uninstall steps. The official docs recommend the native installer (curl -fsSL https://claude.ai/install.sh | bash) when you have no reason to prefer Homebrew, because it updates in the background.
 
 ### Claude Code or the Claude desktop app?
 
