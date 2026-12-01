@@ -699,7 +699,7 @@ The native installer is the recommended method and updates itself in the backgro
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-Homebrew has two casks: claude-code follows the stable channel, usually about a week behind, and claude-code@latest gets each release as it ships. Homebrew installs do not update themselves; run brew upgrade claude-code.
+Homebrew has two casks: claude-code follows the stable channel, usually about a week behind, and claude-code@latest gets each release as it ships. Homebrew installs do not update themselves; run brew upgrade claude-code. For the full Homebrew routine, see Install Claude Code with Homebrew.
 
 ```
 brew install --cask claude-code
@@ -751,6 +751,117 @@ Open a new terminal and run claude --version. For a fuller check of install heal
 
 **Do I need to install Claude Code on a WodeMac Mac mini?**
 No. It is preinstalled at delivery; sign in with your own account and run claude update when you want the latest version.
+
+---
+
+## brew install claude code: Homebrew setup, updates and fixes
+
+URL: https://wodemac.com/guides/install-claude-code-homebrew.html
+Reviewed: 2026-12-01
+
+Run brew install --cask claude-code to install Claude Code with Homebrew on macOS 13 or later; it puts the claude command in Homebrew's bin folder (/opt/homebrew/bin on Apple silicon). That cask follows the stable channel, about a week behind; brew install --cask claude-code@latest gets each release as it ships, and you can only have one of the two. Homebrew installs do not update themselves, so run brew upgrade --cask claude-code from time to time. If Homebrew says the cask does not exist, run brew update first. The Claude desktop app is a different cask: brew install --cask claude.
+
+### Install
+
+```
+brew install --cask claude-code
+claude --version
+```
+
+The cask installs the claude command into Homebrew's bin folder, /opt/homebrew/bin on Apple silicon Macs and /usr/local/bin on Intel Macs. Open a new terminal, go to a project folder and run claude to start; the first run asks you to sign in in the browser.
+
+If Homebrew answers "Cask 'claude-code' is unavailable: No Cask with this name exists", your local Homebrew index is older than the cask. Refresh it and try again:
+
+```
+brew update
+brew install --cask claude-code
+```
+
+### Stable or latest: pick one cask
+
+The two Homebrew casks for Claude Code
+
+| Cask | Release channel |
+| --- | --- |
+| claude-code | Stable, usually about a week behind, skips releases with major regressions |
+| claude-code@latest | Latest, every release as soon as it ships |
+
+```
+brew install --cask claude-code         # stable
+brew install --cask claude-code@latest  # latest
+```
+
+The two casks conflict, so only one can be installed. To see which one you have:
+
+```
+brew list --cask | grep claude-code
+```
+
+### Updating
+
+Unlike the official native installer, a Homebrew install does not update itself. Upgrade it yourself, using the cask name you installed:
+
+```
+brew upgrade --cask claude-code
+# or
+brew upgrade --cask claude-code@latest
+```
+
+Upgrading the cask you did not install prints "Cask 'claude-code@latest' is not installed". If Homebrew installs an older version than you expect, run brew update first, or switch to claude-code@latest. claude doctor prints install health, settings errors and update status without starting a session.
+
+### Duplicate installs and uninstalling
+
+Installing Claude Code more than one way (Homebrew, npm and the native installer) leaves several claude commands on your PATH, and the one that runs may not be the one you update. List them:
+
+```
+which -a claude
+```
+
+Keep one install and remove the others:
+
+```
+brew uninstall --cask claude-code         # Homebrew
+npm uninstall -g @anthropic-ai/claude-code  # npm
+```
+
+The official docs recommend the native installer (curl -fsSL https://claude.ai/install.sh | bash) when you have no reason to prefer Homebrew, because it updates in the background.
+
+### Claude Code or the Claude desktop app?
+
+claude-code is the command-line tool you run in a terminal. The Claude desktop app is a separate cask and installs Claude.app, which updates itself:
+
+```
+brew install --cask claude
+```
+
+The desktop app also lets you use Claude Code without a terminal. Both need macOS 13 or later and sign in with your own Claude account: Pro, Max, Ultra, Team, Enterprise or Console for Claude Code; the free plan does not include it.
+
+### Already installed on a WodeMac Mac mini
+
+A WodeMac dedicated Mac mini in California arrives with Claude Code and Codex installed, admin rights for you and 24/7 uptime, so there is nothing to install; sign in with your own account and run claude update when you want the newest version. You can still add Homebrew and any other tools you need.
+
+Single Mac mini base plans (USD)
+
+| Plan | Paid upfront | Term |
+| --- | --- | --- |
+| Monthly | $169 | 1 month |
+| Quarterly | $481.65 | 3 months |
+| Half-yearly | $912.60 | 6 months |
+| Yearly | $1,723.80 | 12 months |
+
+### FAQ
+
+**What is the Homebrew command for Claude Code?**
+brew install --cask claude-code. For the newest release instead of the stable channel, use brew install --cask claude-code@latest.
+
+**Does Homebrew update Claude Code automatically?**
+No. Run brew upgrade --cask claude-code (or claude-code@latest) yourself. Only the official native installer updates in the background.
+
+**Why does Homebrew say the claude-code cask does not exist?**
+Your local Homebrew index is out of date. Run brew update, then install again.
+
+**Is brew install --cask claude the same thing?**
+No. That installs the Claude desktop app (Claude.app). The command-line Claude Code cask is claude-code.
 
 ---
 
@@ -1643,12 +1754,12 @@ Start with one machine and one real task, confirm output and cost, then add by p
 
 ---
 
-## 用手机、iPad 和电脑远程控制加州的 Mac mini
+## Mac mini 远程控制：用 iPad、iPhone 随时连接操作
 
 URL: https://wodemac.com/guides/control-mac-from-phone-ipad.html
-Reviewed: 2026-11-12
+Reviewed: 2026-12-01
 
-同一台远程 Mac 可以从手机、iPad 和电脑连接。手机和 iPad 通过浏览器打开远程桌面，电脑可以用 WodeMac Mac App 或浏览器；只想跟进编码任务时，可以用 Claude Code Remote Control 在手机上继续同一个会话。任务运行在远程 Mac 上，换设备或断开连接都不会让它停下。
+同一台远程 Mac mini 可以从手机、iPad 和电脑连接，换设备或断开连接都不会让任务停下，因为任务一直运行在远程 Mac 上。手机和 iPad 用浏览器打开远程桌面，操作完整的系统；电脑用 WodeMac Mac App 或浏览器；只想跟进编码任务时，用 Claude Code Remote Control 在手机上继续同一个会话。
 
 ### 三种设备各自适合做什么
 
@@ -1695,14 +1806,20 @@ Claude Code 提供 Remote Control：在远程 Mac 上开启会话后，可以在
 **可以几个人同时连同一台 Mac 吗？**
 每台 Mac 只租给一位客户，团队内部如何共享由你们自己安排。多人长期并行工作时，建议每人一台，避免互相抢占桌面。
 
+**可以用 iPhone 远程控制 Mac mini 吗？**
+可以。在 iPhone 浏览器里打开远程桌面就能看到并操作整台 Mac；只想跟进编码任务时，用 Claude App 里的 Claude Code Remote Control 更顺手。
+
+**和远程控制自己家里的 Mac mini 有什么不同？**
+做法类似，区别是这台 Mac mini 放在美国加州的机房，7×24 在线，不用自己在家里保持一台机器开机和联网。你同样拿到完整桌面和管理员权限。
+
 ---
 
-## Control a remote Mac mini from your phone, iPad or computer
+## Control a Mac mini from iPad or iPhone: remote desktop guide
 
 URL: https://wodemac.com/guides/control-remote-mac-from-phone-ipad.html
-Reviewed: 2026-11-12
+Reviewed: 2026-12-01
 
-One remote Mac can be reached from a phone, an iPad and a computer. Phones and iPads open the remote desktop in a browser; computers use the WodeMac Mac App or a browser. When you only want to follow a coding task, Claude Code Remote Control continues the same session on your phone. The task runs on the remote Mac, so changing devices or dropping the connection does not stop it.
+You can control one remote Mac mini from an iPhone, an iPad or a computer, and switching devices or disconnecting never stops a running task, because everything runs on the remote Mac. iPhones and iPads open the full remote desktop in a browser; computers use the WodeMac Mac App or a browser. When you only want to follow a coding task, Claude Code Remote Control continues the same session on your phone.
 
 ### What each device is good for
 
@@ -1748,3 +1865,9 @@ A browser is enough for the remote desktop. For Claude Code Remote Control you c
 
 **Can several people connect to one Mac at once?**
 Each Mac is rented to one customer, and how a team shares it is up to you. For people working in parallel over a long period, one Mac each avoids competing for the desktop.
+
+**Can I control a Mac mini from my iPhone?**
+Yes. Open the remote desktop in the iPhone browser to see and operate the whole Mac, or use Claude Code Remote Control in the Claude app when you only need to follow and steer a coding session.
+
+**Is this the same as remote desktop to a Mac mini I own?**
+The idea is the same, but this Mac mini is hosted in California and stays online 24/7, so you do not have to keep a machine at home powered on and reachable. You still get the full desktop and admin rights.
