@@ -759,7 +759,7 @@ No. It is preinstalled at delivery; sign in with your own account and run claude
 URL: https://wodemac.com/guides/install-claude-code-homebrew.html
 Reviewed: 2026-12-01
 
-Run brew install --cask claude-code to install Claude Code with Homebrew on macOS 13 or later; it puts the claude command in Homebrew's bin folder (/opt/homebrew/bin on Apple silicon). That cask follows the stable channel, about a week behind; brew install --cask claude-code@latest gets each release as it ships, and you can only have one of the two. Homebrew installs do not update themselves, so run brew upgrade --cask claude-code from time to time. If Homebrew says the cask does not exist, run brew update first. The Claude desktop app is a different cask: brew install --cask claude.
+Run brew install --cask claude-code to install Claude Code with Homebrew on macOS 13 or later; it puts the claude command in Homebrew's bin folder (/opt/homebrew/bin on Apple silicon). That cask follows the stable channel, about a week behind; brew install --cask claude-code@latest gets each release as it ships, and you can only have one of the two. Homebrew installs do not update themselves by default, so run brew upgrade --cask claude-code from time to time. If Homebrew says the cask does not exist, run brew update first. The Claude desktop app is a different cask: brew install --cask claude.
 
 ### Install
 
@@ -799,7 +799,7 @@ brew list --cask | grep claude-code
 
 ### Updating
 
-Unlike the official native installer, a Homebrew install does not update itself. Upgrade it yourself, using the cask name you installed:
+Unlike the official native installer, a Homebrew install does not update itself by default. Upgrade it yourself, using the cask name you installed:
 
 ```
 brew upgrade --cask claude-code
@@ -809,6 +809,8 @@ brew upgrade --cask claude-code@latest
 
 Upgrading the cask you did not install prints "Cask 'claude-code@latest' is not installed". If Homebrew installs an older version than you expect, run brew update first, or switch to claude-code@latest. claude doctor prints install health, settings errors and update status without starting a session.
 
+To have Claude Code run the Homebrew upgrade for you in the background, set the environment variable CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE=1; it upgrades only the Claude Code package and asks you to restart when done.
+
 ### Duplicate installs and uninstalling
 
 Installing Claude Code more than one way (Homebrew, npm and the native installer) leaves several claude commands on your PATH, and the one that runs may not be the one you update. List them:
@@ -817,10 +819,11 @@ Installing Claude Code more than one way (Homebrew, npm and the native installer
 which -a claude
 ```
 
-Keep one install and remove the others:
+Keep one install and remove only the others. Pick the line for each install you are removing:
 
 ```
-brew uninstall --cask claude-code         # Homebrew
+brew uninstall --cask claude-code          # Homebrew, stable cask
+brew uninstall --cask claude-code@latest   # Homebrew, latest cask
 npm uninstall -g @anthropic-ai/claude-code  # npm
 ```
 
@@ -834,7 +837,7 @@ claude-code is the command-line tool you run in a terminal. The Claude desktop a
 brew install --cask claude
 ```
 
-The desktop app also lets you use Claude Code without a terminal. Both need macOS 13 or later and sign in with your own Claude account: Pro, Max, Ultra, Team, Enterprise or Console for Claude Code; the free plan does not include it.
+The desktop app also lets you use Claude Code without a terminal. Claude Code and the desktop app both need macOS 13 or later (Homebrew itself has its own macOS support policy), and both sign in with your own Claude account: Pro, Max, Ultra, Team, Enterprise or Console for Claude Code; the free plan does not include it.
 
 ### Already installed on a WodeMac Mac mini
 
@@ -855,7 +858,7 @@ Single Mac mini base plans (USD)
 brew install --cask claude-code. For the newest release instead of the stable channel, use brew install --cask claude-code@latest.
 
 **Does Homebrew update Claude Code automatically?**
-No. Run brew upgrade --cask claude-code (or claude-code@latest) yourself. Only the official native installer updates in the background.
+Not by default. Run brew upgrade --cask claude-code (or claude-code@latest) yourself, or set CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE=1 to let Claude Code run the upgrade in the background.
 
 **Why does Homebrew say the claude-code cask does not exist?**
 Your local Homebrew index is out of date. Run brew update, then install again.
@@ -1759,7 +1762,7 @@ Start with one machine and one real task, confirm output and cost, then add by p
 URL: https://wodemac.com/guides/control-mac-from-phone-ipad.html
 Reviewed: 2026-12-01
 
-同一台远程 Mac mini 可以从手机、iPad 和电脑连接，换设备或断开连接都不会让任务停下，因为任务一直运行在远程 Mac 上。手机和 iPad 用浏览器打开远程桌面，操作完整的系统；电脑用 WodeMac Mac App 或浏览器；只想跟进编码任务时，用 Claude Code Remote Control 在手机上继续同一个会话。
+同一台远程 Mac mini 可以从手机、iPad 和电脑连接，换设备或你这边断开连接都不会让任务停下，因为任务一直运行在远程 Mac 上。手机和 iPad 用浏览器打开远程桌面，操作完整的系统；电脑用 WodeMac Mac App 或浏览器；只想跟进编码任务时，用 Claude Code Remote Control 在手机上继续同一个会话。
 
 ### 三种设备各自适合做什么
 
@@ -1819,7 +1822,7 @@ Claude Code 提供 Remote Control：在远程 Mac 上开启会话后，可以在
 URL: https://wodemac.com/guides/control-remote-mac-from-phone-ipad.html
 Reviewed: 2026-12-01
 
-You can control one remote Mac mini from an iPhone, an iPad or a computer, and switching devices or disconnecting never stops a running task, because everything runs on the remote Mac. iPhones and iPads open the full remote desktop in a browser; computers use the WodeMac Mac App or a browser. When you only want to follow a coding task, Claude Code Remote Control continues the same session on your phone.
+You can control one remote Mac mini from an iPhone, an iPad or a computer, and switching devices or dropping your own connection never stops a running task, because everything runs on the remote Mac. iPhones and iPads open the full remote desktop in a browser; computers use the WodeMac Mac App or a browser. When you only want to follow a coding task, Claude Code Remote Control continues the same session on your phone.
 
 ### What each device is good for
 
